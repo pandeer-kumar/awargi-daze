@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ACE-Step studio guide</title>
+<meta name="description" content="Unofficial guide to every control in the ACE-Step 1.5 music app: what each one does, what you will hear, and where to start on an 8 GB graphics card.">
+<meta property="og:title" content="ACE-Step studio guide">
+<meta property="og:description" content="Click any control on the real ACE-Step screen to see what it does to your song. Unofficial.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:"Dela Gothic One";src:url(assets/dela.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Instrument Sans";src:url(assets/instrument.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#1d0a23);--ink:light-dark(#2b0f33,#fbeefc);--soft:light-dark(#66506c,#cdb5d3);
+--hero:light-dark(#ff6242,#4a1230);--lilac:light-dark(#dccbff,#33184a);--line:light-dark(#2b0f3333,#fbeefc33);--hot:light-dark(#d92f0f,#ff7a5c)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Dela Gothic One","Arial Black",sans-serif;font-weight:400;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(30px,4vw,48px)}h2{font-size:clamp(25px,3.2vw,38px);margin-bottom:14px}
+h3{font-size:19px;line-height:1.3;margin:0 0 6px}p{margin:0 0 14px;max-width:68ch}a{color:inherit;text-underline-offset:3px}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}.in{max-width:1240px;margin:auto}
+.hero{background:var(--hero);padding-top:10px;padding-bottom:32px}.lilac{background:var(--lilac)}
+.note{background:#2b0f33;color:#fbeefc;font-size:14px;padding:9px max(5vw,16px);text-align:center}
+.hero nav{display:flex;gap:0 22px;align-items:center;overflow-x:auto;margin-bottom:18px}
+.hero nav a{flex:none;display:inline-flex;align-items:center;min-height:44px;font-weight:500;text-decoration:none}nav a:hover{text-decoration:underline}
+.lead{font-size:18px;margin:12px 0 18px}
+.soft{color:var(--soft)}.sm{font-size:14.5px}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+button,.btn{font:600 15px "Instrument Sans",system-ui,sans-serif;min-height:44px;padding:8px 14px;border-radius:8px;border:1.5px solid var(--ink);background:none;color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;text-align:left}
+button[aria-pressed=true],.btn.main{background:var(--ink);color:var(--bg)}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}.hero :focus-visible{outline-color:var(--ink)}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:3px 0 10px}.tabs button{flex:none}@media(min-width:901px){.tabs{flex-wrap:wrap}}
+.desk{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);background:var(--bg);border-radius:12px;overflow:hidden}
+.view{height:min(74vh,720px);overflow:auto;background:#f8fafc;position:relative}
+.stage{position:relative;min-width:680px}.stage img{display:block;width:100%;height:auto}
+.stage button{position:absolute;min-height:0;padding:0;border:2px solid #ff624200;border-radius:6px;background:#ff62421f}
+.stage button::after{content:"";position:absolute;inset:-5px}
+.stage button:hover{border-color:#ff6242}.stage button[aria-pressed=true]{background:#ff624247;border-color:#d92f0f}
+.tell{padding:clamp(18px,2.4vw,30px);height:min(74vh,720px);overflow:auto}
+.tell h2{font-size:clamp(22px,2.3vw,29px)}
+.imp{display:inline-block;font-weight:700;font-size:14px;border-radius:5px;padding:2px 9px;margin-bottom:12px}
+.i3{background:#ff6242;color:#2b0f33}.i2{background:#ffc3a8;color:#2b0f33}.i1{background:var(--lilac)}.lilac .i1{background:var(--bg)}.i0{border:1px solid var(--line)}
+.tell dl{margin:14px 0 0}.tell dt,.card dt{font-weight:700}.tell dd,.card dd{margin:0 0 12px}
+.four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
+.four a{display:block;padding:9px 0;border-top:1px solid var(--line);text-decoration:none}.four a:hover{text-decoration:underline}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 52px}
+.pairs{margin:0;display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr)}.pairs dt,.pairs dd{margin:0;padding:11px 0;border-top:1px solid var(--line)}.pairs dt{font-weight:700;padding-right:20px}
+.rec{border-top:2px solid var(--ink);padding-top:14px}.rec table{width:100%;border-collapse:collapse;margin:8px 0 10px}.rec td{padding:6px 0;border-top:1px solid var(--line);vertical-align:top}.rec td:first-child{width:46%;padding-right:12px}.rec td:last-child{font-weight:700}
+ol{padding-left:1.3em;margin:0 0 14px}li{margin-bottom:10px;max-width:68ch}
+.find input,select{font:16px "Instrument Sans",system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--ink);border-radius:8px;min-height:46px;padding:8px 12px;width:100%}
+.find label{font-weight:700;display:block;margin-bottom:6px}
+.find{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr);gap:14px;margin:18px 0 10px}
+#ref h3{font:400 23px/1.2 "Dela Gothic One","Arial Black",sans-serif;margin:40px 0 4px}
+.card{border-top:1px solid var(--line);padding:18px 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);gap:8px 36px}
+.card h4{font-size:18px;margin:0 0 6px;line-height:1.3}.card .imp{margin:0 0 8px}.card dl{margin:0;display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr)}.card dd{margin:0 0 7px;max-width:68ch}
+.card button{font-size:14px;min-height:44px;padding:4px 10px;margin-top:8px}
+.quote{background:var(--bg);border-radius:10px;padding:18px 20px;margin:0 0 14px;white-space:pre-wrap;overflow-wrap:anywhere}
+[hidden]{display:none!important}
+@media(max-width:900px){.desk{grid-template-columns:minmax(0,1fr)}.view{height:52vh}.tell{height:auto;min-height:300px}.four{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.pairs,.card,.card dl,.find{grid-template-columns:minmax(0,1fr)}.pairs dd{border:0;padding-top:0}.four{gap:22px 18px}}
+</style>
+</head>
+<body>
+<div class="note">Unofficial guide, not made by the ACE-Step team. Official site: <a href="https://ace-step.github.io/">ace-step.github.io</a></div>
+<header class="band hero"><div class="in">
+<nav aria-label="Sections"><a href="#impact">What matters most</a><a href="#fix">Fix a song</a><a href="#combos">Combinations</a><a href="#layers">Captions and layers</a><a href="#pro">Working as two</a><a href="#ref">Every control</a><a href="desk.html">Learn composition</a></nav>
+<h1>Every ACE-Step control, and what it does to your song</h1>
+<p class="lead">These are real screens from ACE-Step 1.5, December 2026. Click any highlighted control.</p>
+<div class="tabs" id="tabs" role="group" aria-label="Screen"></div>
+<div class="desk"><div class="view" id="view" tabindex="0" role="region" aria-label="ACE-Step screen"><div class="stage" id="stage"></div></div><div class="tell" id="tell" aria-live="polite"></div></div>
+</div></header>
+
+<main>
+<section class="band" id="impact"><div class="in"><h2>What changes the song most</h2>
+<p>Spend your time on the orange list. Tuning the “Polishes it” list before the caption is right wastes an evening. These ratings are my judgement from the app’s code and guides.</p><div class="four" id="four"></div></div></section>
+
+<section class="band lilac" id="fix"><div class="in"><h2>You hear a problem. Change this.</h2>
+<p>First turn off Random Seed and keep one seed, so you hear the setting and not luck. Change one thing at a time.</p><dl class="pairs" id="fixes"></dl></div></section>
+
+<section class="band" id="combos"><div class="in"><h2>Combinations that work together</h2>
+<p>Settings affect each other, so use them as sets. Anything not listed stays at its default. These are starting points built from the app’s own advice, for an 8 GB card.</p><div class="two" id="recs"></div></div></section>
+
+<section class="band lilac" id="layers"><div class="in"><h2>Captions and overlapping instruments</h2>
+<div class="two"><div><h3>A caption that gives each instrument a job</h3>
+<div class="quote" id="cap1">Passionate Indian fusion rock, instrumental. Opens with a lone violin over soft clean electric guitar. Dholak enters with a steady folk groove, then bass and rock drums lift the chorus. Violin carries the melody while the electric guitar plays short answers in the gaps. Wide, warm, live band sound.</div>
+<button data-copy="cap1">Copy caption</button>
+<p style="margin-top:16px">Set BPM and Key in their own boxes. A caption that says “140 BPM in Am” can disagree with them.</p></div>
+<div><h3>Tags that build the arrangement</h3>
+<div class="quote" id="cap2">[Intro - violin]
+
+[Verse - clean guitar]
+
+[Build - dholak]
+
+[Chorus - full band]
+
+[Interlude - violin]
+
+[Chorus - full band]
+
+[Outro - fade out]</div><button data-copy="cap2">Copy tags</button>
+<p style="margin-top:16px">Paste these into Lyrics with Instrumental off. Ticking Instrumental would replace them.</p></div></div>
+<h3 style="margin-top:30px">Rules for layers that don’t turn to mud</h3>
+<ol><li><strong>One job each.</strong> Rhythm, low end, harmony, lead. Two leads at once will fight.</li>
+<li><strong>Three or four instruments at a time.</strong> Save the full band for the chorus.</li>
+<li><strong>Let the lead rest.</strong> Ask for the second instrument to answer “in the gaps”.</li>
+<li><strong>For real control, use Lego.</strong> With the base model, add drums, then bass, then guitar, then strings, choosing the best take each time.</li>
+<li><strong>For chords, use audio.</strong> There is no chord box. Record or make a plain chord track and use Remix. The <a href="desk.html#chords">chord maker</a> saves one for you.</li></ol></div></section>
+
+<section class="band" id="pro"><div class="in"><h2>A professional workflow for two people</h2>
+<div class="two"><div><ol>
+<li><strong>Agree on a brief.</strong> One line on the feeling, two reference songs, tempo, key and length.</li>
+<li><strong>Write, 60 seconds at a time.</strong> Turbo, Think on, Batch 2, Random Seed on. Each of you makes ten takes.</li>
+<li><strong>Choose together.</strong> Score each take from 1 to 5 for melody, groove and sound. Keep two.</li>
+<li><strong>Lock the recipe.</strong> Turn Random Seed off, write down the seed and press Save to get the JSON.</li>
+<li><strong>Extend and repair.</strong> Generate the full length, then Repaint weak sections one by one.</li>
+<li><strong>Make the final take.</strong> Try the sft model at 50 steps and compare it with your turbo take. The new model may play it differently.</li>
+<li><strong>Get stems.</strong> With the base model, Extract vocals, drums, bass and the lead.</li>
+<li><strong>Finish in recording software.</strong> Add real instruments or voice, then mix and master there. ACE-Step does not master.</li></ol></div>
+<div><h3>Name files so either of you can repeat a take</h3><div class="quote" id="nm">SongName_v03_140bpm_Am_seed42_turbo.wav
+SongName_v03_140bpm_Am_seed42_turbo.json</div><button data-copy="nm">Copy example</button>
+<h3 style="margin-top:26px">Split the work</h3><p><strong>Composer:</strong> brief, chord track, caption, section tags, choosing takes.</p><p><strong>Producer:</strong> seeds, models, Repaint, stems, mix. Swap roles on the next song.</p>
+<h3 style="margin-top:26px">Before you release</h3><p>The ACE-Step 1.5 code uses the MIT licence, and its guide says you own what you make with it. Its authors also warn that results can resemble existing music by accident, and ask you to check originality and say that AI was involved. Search your melody before release, use only reference audio you have rights to, and read your distributor’s AI rules. This isn’t legal advice.</p></div></div></div></section>
+
+<section class="band lilac" id="long"><div class="in"><h2>From 1 minute to 10</h2><div class="two"><dl class="pairs" style="grid-template-columns:110px minmax(0,1fr)"><dt>1 min</dt><dd>One idea. Intro, theme, ending. Use it for every draft.</dd><dt>2–3 min</dt><dd>Verse, chorus, verse, chorus, outro.</dd><dt>4–5 min</dt><dd>Add a bridge and one solo.</dd><dt>6–8 min</dt><dd>Two solos and a quiet middle. 8 minutes is the limit on 8 GB with the language model loaded.</dd><dt>9–10 min</dt><dd>Untick Initialize 5Hz LM, press Initialize Service, and set Batch Size to 1.</dd></dl>
+<div><h3>Safer than one long run</h3><ol><li>Make a 3 to 4 minute version you love.</li><li>Use Repaint to rework or continue the ending, 3 to 90 seconds at a time.</li><li>Join parts in your recording software where the beat is strong.</li></ol><p>Long single runs repeat themselves or lose shape more often. The <a href="desk.html#build">song builder</a> writes a section plan for any length.</p></div></div></div></section>
+
+<section class="band" id="ref"><div class="in"><h2>Every control in the app</h2>
+<p>Start values suit an 8 GB NVIDIA laptop, such as an RTX 5050. Orange labels change the music most.</p>
+<div class="find"><div><label for="q">Search</label><input id="q" type="search" placeholder="melody, harsh, drums, seed…"></div><div><label for="fg">Section</label><select id="fg"><option value="">All sections</option></select></div><div><label for="fi">Effect on the song</label><select id="fi"><option value="">Any</option><option value="3">Rewrites the song</option><option value="2">Reshapes it</option><option value="1">Polishes it</option><option value="0">No change to the music</option></select></div></div>
+<p class="soft" id="cnt" role="status"></p><div id="list"></div></div></section>
+</main>
+
+<footer class="band lilac"><div class="in"><div class="two"><div><h2 style="font-size:24px">Which ACE-Step is this?</h2><p>The original <a href="https://github.com/ACE-Music/ACE-Step">ACE-Step repository</a> now points readers to <a href="https://github.com/ace-step/ACE-Step-1.5">ACE-Step 1.5</a>. If your browser shows “ACE-Step V1.5 Playground” on port 7860, you have the version in this guide. The older app uses port 7865, has a “Tags” box and stops at 4 minutes.</p></div>
+<div><h2 style="font-size:24px">How this guide was made</h2><p>I ran the 1.5 interface from its source code dated 14 December 2026, set to an 8 GB card, and took these screens from it. Ranges, defaults and behaviour come from the app, its help and its code. Starting values and ratings are my suggestions. No songs were generated while writing this, so let your ears decide.</p><p class="sm">Screens and text adapted from ACE-Step 1.5, © 2026 ACEStep, <a href="assets/LICENSE-ACE-Step-1.5.txt">MIT licence</a>. <a href="assets/LICENSE-fonts.txt">Font licences</a>.</p></div></div></div></footer>
+
+<script src="params.js"></script><script src="shots.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s),esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const IMP=['No change to the music','Polishes it','Reshapes it','Rewrites the song'];
+const P={};GROUPS.forEach(g=>g.p.forEach((a,i)=>P[g.id+'-'+i]={id:g.id+'-'+i,g,l:a[0],i:a[1],d:a[2],w:a[3],u:a[4],n:a[5],s:a[6]}));
+const byName=(n)=>Object.values(P).find(p=>p.l===n);
+const T=[['custom','Custom'],['remix','Remix'],['repaint','Repaint'],['lego','Lego'],['extract','Extract'],['complete','Complete'],['simple','Simple'],['results','Results'],['dit','Settings: sound'],['lm','Settings: planning'],['output','Settings: export'],['service','Settings: models'],['lora','Settings: LoRA'],['traindata','Training: songs'],['trainlora','Training: LoRA'],['trainlokr','Training: LoKr']];
+let cur='custom',sel=null;
+const rows=p=>[['Default and range',/^(Mode|Button|Text|Player|Panel|Table|Files|Chart)$/.test(p.d)?'':p.d],[p.n?'More, or on':p.u?'What you hear':'',p.u],[p.n?'Less, or off':'',p.n],['Start with',p.s]].filter(r=>r[0]&&r[1]);
+$('#tabs').innerHTML=T.map(t=>`<button data-t="${t[0]}">${t[1]}</button>`).join('');
+function screen(k){cur=k;const s=SHOTS[k];
+  document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===k));
+  $('#stage').innerHTML=`<img src="assets/ui/${k}.webp" width="${s.w}" height="${s.h}" alt="ACE-Step 1.5: ${T.find(t=>t[0]===k)[1]} screen">`+s.hs.map(h=>`<button data-p="${h[0]}" aria-label="${esc(P[h[0]].l)}" title="${esc(P[h[0]].l)}" style="left:${h[1]}%;top:${h[2]}%;width:${h[3]}%;height:${h[4]}%"></button>`).join('');
+  $('#view').scrollTop=0;$('#view').scrollLeft=0}
+function show(id,center){sel=id;const p=P[id];
+  document.querySelectorAll('#stage button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===id));
+  $('#tell').innerHTML=`<h2>${esc(p.l)}</h2><span class="imp i${p.i}">${IMP[p.i]}</span><p>${esc(p.w)}</p><dl>${rows(p).map(r=>`<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join('')}</dl>`;$('#tell').scrollTop=0;
+  if(center){const b=$('#stage button[aria-pressed=true]'),v=$('#view');if(b){v.scrollTop=b.offsetTop-v.clientHeight/2;v.scrollLeft=b.offsetLeft-60}}}
+const at=id=>SHOTS[P[id].g.shot].hs.some(h=>h[0]===id)?P[id].g.shot:T.map(t=>t[0]).find(k=>SHOTS[k].hs.some(h=>h[0]===id));
+$('#tabs').onclick=e=>{const k=e.target.dataset.t;if(k){screen(k);const first={custom:'write-0',remix:'remix-0',repaint:'repaint-0',lego:'tracks-0',extract:'mode-5',complete:'tracks-1',traindata:'data-3'}[k]||SHOTS[k].hs[0][0];show(first,1)}};
+$('#stage').onclick=e=>{const id=e.target.dataset.p;if(id){show(id);if(innerWidth<=900)$('#tell').scrollIntoView({block:'nearest'})}};
+const TOP=[[3,'Music Caption','Lyrics','Think','Seed','Main Model Path','Source Audio','Remix Strength','BPM (Beats Per Minute)','Audio Duration (seconds)'],[2,'Key','Reference Audio','variance','Repaint Strength','LM Codes Strength','DiT Guidance Scale (Base model only)','LM Temperature','Shift','DiT Inference Steps'],[1,'Sampler Mode','Inference Method','Enable DCW','Latent Rescale','Velocity Norm Threshold','LM Top-P (Nucleus Sampling)','Audio Format','Target Peak (dB)','VAE'],[0,'Auto Score','AutoGen','Auto LRC','ParallelThinking','LM Batch Chunk Size','5Hz LM Backend','Offload to CPU','Compile Model (torch.compile)','UI Language']];
+$('#four').innerHTML=TOP.map(([i,...n])=>`<div><h3><span class="imp i${i}">${IMP[i]}</span></h3>${n.map(x=>`<a href="#c-${byName(x).id}">${esc(x.replace(/ \((Beats|Base|Nucleus|torch|seconds).*/,''))}</a>`).join('')}</div>`).join('');
+$('#fixes').innerHTML=[
+['It ignores one of my instruments','Name it in the first sentence of the caption and give it a job. Remove one other instrument. Still missing? Add it with Lego.'],
+['Every take sounds different','Untick Random Seed, untick BPM Auto and Key Auto, and write a fuller caption.'],
+['Every take sounds the same','Turn Random Seed on, raise LM Temperature to 1.0, and shorten the caption.'],
+['The melody is boring','Think on, LM Temperature 1.0, Batch 2, new seeds. Name the lead instrument and how it moves, such as “soaring” or “call and response”.'],
+['It is muddy or crowded','Name fewer instruments. Ask for “sparse verses”. Keep the full band for the chorus tag.'],
+['It sounds harsh or metallic','On sft or base, lower Guidance to 5 or CFG Interval End to 0.8. On turbo, try the heun sampler, then Velocity Norm Threshold 2.0.'],
+['It crackles or distorts','Check that Normalization is on. Then try Latent Rescale 0.91 or Latent Shift −0.04.'],
+['The drums feel soft','Set Velocity EMA to 0. Ask for “punchy, tight drums” in the caption.'],
+['The tempo feels wrong','Untick BPM Auto and type the number. If it feels half or double speed, halve or double it.'],
+['The song has no shape','Think on, one short tag per section, Shift 3 to 4.'],
+['It ends suddenly','Add [Outro - fade out], raise Duration by 10 seconds, or set Fade Out to 3.'],
+['The singing is rushed','Raise Duration, shorten lines to 6 to 10 syllables, or lower BPM.'],
+['Hindi words sound wrong','Untick Language Auto and choose hi. Write the lyrics in Devanagari. Shorten the line.'],
+['One part is bad, the rest is great','Send To Repaint. Mark that range and start at strength 0.5.'],
+['I love it but want a slightly different take','Retake at 0.1 with the same seed. Paste its LM Codes and untick Think.'],
+['The remix lost my tune','Raise Remix Strength towards 0.8 and Cover Strength to 0.25.'],
+['The remix sounds like the original','Lower Cover Strength to 0.1 and Remix Strength to 0.4. Describe the new style more strongly.'],
+['I can hear the join after Repaint','Use Repaint Strength 0.3 and move the start to a bar line.'],
+['The app runs out of memory','Batch 1, shorter Duration, LM Batch Chunk 1, both Offload boxes on.']].map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('');
+$('#recs').innerHTML=[
+['Fast ideas','Many different sketches in little time.',[['Model','turbo'],['Think','On'],['Random Seed','On'],['Duration','60'],['Batch Size','2'],['LM Temperature','1.0']]],
+['Exactly my plan','The app adds as little as possible.',[['Think','Off'],['CoT Metas','Off'],['CaptionRewrite','Off'],['BPM, Key, Time Signature','Your values, Auto unticked'],['Random Seed','Off'],['Inference Method','ode']]],
+['Final take, more detail','Slower, with adjustable guidance.',[['Model','sft'],['Inference Steps','50'],['Guidance Scale','5 to 7'],['CFG Interval End','1.0, or 0.8 if harsh'],['Batch Size','1'],['Audio Format','WAV (32-bit Float)']]],
+['Sibling of a take I love','Same song, slightly different performance.',[['LM Codes Hints','Paste the take’s codes'],['Think','Off'],['Seed','The take’s seed'],['Retake variance','0.1'],['Everything else','Unchanged']]],
+['My chords, a full band','Your tune, new instruments.',[['Mode','Remix'],['Source Audio','Your plain chord track'],['Remix Strength','0.5 to 0.7'],['Cover Strength','0 to 0.1'],['BPM and Key','Same as your track']]],
+['New style, same melody','Turn a folk song into rock.',[['Mode','Remix, sft model'],['Remix Strength','0.5'],['Cover Strength','0.1 to 0.25'],['Caption','Only the new style'],['Reference Audio','Optional, for the new sound']]],
+['Build it in layers','The most control over overlaps.',[['Model','base'],['Mode','Lego'],['Order','drums, bass, guitar, strings'],['Caption','Only the new instrument'],['Stem Start','Where it should enter'],['After each take','Use the result as the new source']]],
+['Ready for mixing','Leaves room for your engineer.',[['Audio Format','WAV (32-bit Float)'],['Target Peak','−6 dB'],['Fade In and Out','0'],['Stems','Extract with base'],['Save','Audio and JSON together']]]
+].map(r=>`<div class="rec"><h3>${r[0]}</h3><p class="soft" style="margin:0">${r[1]}</p><table>${r[2].map(x=>`<tr><td>${x[0]}</td><td>${x[1]}</td></tr>`).join('')}</table></div>`).join('');
+$('#fg').innerHTML+=GROUPS.map(g=>`<option value="${g.id}">${esc(g.n)}</option>`).join('');
+$('#list').innerHTML=GROUPS.map(g=>`<div class="grp" data-g="${g.id}"><h3>${esc(g.n)}</h3>${g.p.map((_,i)=>{const p=P[g.id+'-'+i];return`<article class="card" id="c-${p.id}"><div><h4>${esc(p.l)}</h4><span class="imp i${p.i}">${IMP[p.i]}</span>${at(p.id)?`<br><button data-s="${p.id}">See it on the screen</button>`:''}</div><div><p>${esc(p.w)}</p><dl>${rows(p).map(r=>`<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join('')}</dl></div></article>`}).join('')}</div>`).join('');
+const cards=[...document.querySelectorAll('.card')],total=cards.length;
+function filter(){const q=$('#q').value.toLowerCase().trim().split(/\s+/).filter(Boolean),g=$('#fg').value,i=$('#fi').value;let n=0;
+  cards.forEach(c=>{const p=P[c.id.slice(2)],ok=(!g||p.g.id===g)&&(i===''||p.i===+i)&&q.every(w=>c.textContent.toLowerCase().includes(w));c.hidden=!ok;n+=ok});
+  document.querySelectorAll('.grp').forEach(x=>x.hidden=![...x.querySelectorAll('.card')].some(c=>!c.hidden));
+  $('#cnt').textContent=n?(n===total?`All ${total} controls`:`${n} of ${total} controls`):'Nothing matches. Try another word, or set the filters back to “All” and “Any”.'}
+['q','fg','fi'].forEach(k=>$('#'+k).oninput=filter);filter();
+$('#four').onclick=()=>{$('#q').value=$('#fg').value=$('#fi').value='';filter()};
+$('#list').onclick=e=>{const id=e.target.dataset.s;if(id){screen(at(id));show(id,1);$('#tabs').scrollIntoView()}};
+document.addEventListener('click',async e=>{const c=e.target.dataset?.copy;if(!c)return;const o=e.target.textContent;try{await navigator.clipboard.writeText($('#'+c).textContent);e.target.textContent='Copied'}catch{getSelection().selectAllChildren($('#'+c));e.target.textContent='Selected. Press Ctrl+C'}setTimeout(()=>e.target.textContent=o,1800)});
+screen('custom');show('write-0');const im=$('#stage img');const go=()=>show('write-0',1);im.complete?go():im.onload=go;
+if(location.hash.startsWith('#c-'))$(location.hash)?.scrollIntoView();
+}
+</script>
+</body>
+</html>
