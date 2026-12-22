@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ACE-Step song guide</title>
+<meta name="claude:search" content="A beginner course in music composition with a playable composing desk, made for the ACE-Step music generator. Draw a melody on a grid, change chords, key and tempo, stack bass, beat, strings and whistle, and hear each lesson. Then build a full song plan of 1 to 10 minutes and copy the prompt and settings. Also has a settings reference, practice plan and lyrics help. Deep teal night look with a large moon.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1d0a23);--deep:light-dark(#f3edff,#281238);--panel:light-dark(#dccbff,#33184a);--ink:light-dark(#2b0f33,#fbeefc);--soft:light-dark(#66506c,#cdb5d3);--moon:#ff6242;--rose:light-dark(#d92f0f,#ff7a5c);--line:light-dark(#2b0f332e,#fbeefc33)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Dela Gothic One","Arial Black",sans-serif;font-weight:400;line-height:1.12;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(27px,3.6vw,38px);margin-bottom:12px}
+h3{font-size:19px;line-height:1.3;margin:0 0 6px}p{margin:0 0 14px;max-width:68ch}a{color:inherit;text-underline-offset:3px}
+.band{padding:clamp(34px,5vw,64px) max(5vw,16px)}.in{max-width:1240px;margin:auto}.deep{background:var(--deep)}
+.hero{background:light-dark(#ff6242,#4a1230);position:relative;overflow:hidden;padding-bottom:28px}.hero button[aria-pressed=true],.hero button.main{background:var(--ink);color:var(--bg)}.hero #roll button[aria-pressed=true]{background:#ff6242}.hero input[type=range]{accent-color:var(--ink)}.hero .in{position:relative}
+.hero p{font-size:19px;max-width:52ch}
+.links{display:flex;gap:20px;overflow-x:auto;margin-top:10px}.links a{flex:none;min-height:44px;display:inline-flex;align-items:center}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+button{font:700 16px "Instrument Sans",system-ui,sans-serif;min-height:44px;padding:6px 15px;border-radius:22px;border:1.5px solid var(--ink);background:none;color:var(--ink);cursor:pointer}
+button[aria-pressed=true],button.main{background:var(--moon);color:#2b0f33}button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+.ctl{margin:0 0 20px}.ctl>b,label{display:block;font-weight:700;margin-bottom:7px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 48px;align-items:start}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 40px}.three>div,.ln{border-top:1.5px solid var(--line);padding-top:12px}
+.soft{color:var(--soft)}.sm{font-size:15px}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--rose)}
+textarea,input[type=text]{width:100%;background:var(--deep);color:var(--ink);border:1.5px solid var(--line);border-radius:10px;padding:11px 13px;font:16px/1.55 "Instrument Sans",system-ui,sans-serif;resize:vertical}
+.deep textarea,.deep input[type=text]{background:var(--bg)}
+.scroll{overflow-x:auto}
+#grid{border-collapse:separate;border-spacing:3px;width:100%}#grid th{font-weight:500;font-size:14px;text-align:left;line-height:1.2;padding:4px;vertical-align:bottom}
+#grid thead th{min-width:62px}#grid tbody th{min-width:112px;font-size:15px;vertical-align:middle}#grid small{display:block;color:var(--soft);font-size:13px}
+#grid td{padding:0}#grid td button{display:block;width:100%;min-width:44px;border-radius:5px;border:0;background:light-dark(#dccbff,#3d1f56);padding:0;height:44px}
+#grid td button[aria-pressed=true]{background:var(--rose)}
+.out{background:var(--moon);color:#2b0f33;border-radius:14px;padding:clamp(16px,2.5vw,28px);margin-top:26px}
+.out textarea{background:#fff;color:#2b0f33;border-color:#2b0f3355;color-scheme:light}.out button{border-color:#2b0f33;color:#2b0f33}.out .hd{display:flex;justify-content:space-between;align-items:end;gap:10px;margin-bottom:7px}.out label{margin:0}
+dl{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);margin:0}dt,dd{margin:0;padding:8px 0;border-top:1px solid var(--line)}dt{font-weight:700;padding-right:14px}.out dt,.out dd{border-color:#2b0f332e}
+#syl div{display:grid;grid-template-columns:minmax(0,1fr) 120px 28px;gap:12px;align-items:center;padding:4px 0;font-size:16px}#syl i{display:block;height:12px;border-radius:6px;background:var(--soft)}#syl .hi i{background:var(--rose)}
+#chart{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin:14px 0}#chart div{background:var(--panel);border-radius:10px;padding:10px 12px}#chart b{display:block;font-size:25px;line-height:1.2}
+ol{padding-left:1.25em;margin:0 0 14px}li{margin-bottom:9px;max-width:68ch}
+#roll{position:relative;display:grid;gap:2px;min-width:680px}#roll span{font-weight:700;font-size:15px;padding:0 4px}
+#roll button{height:27px;min-height:0;padding:0;border:0;border-radius:4px;background:light-dark(#e9defd,#33184a)}#roll button.t{box-shadow:inset 0 0 0 1.5px var(--soft)}#roll button.b{margin-left:5px}#roll button[aria-pressed=true]{background:#ff6242}#roll .nn{font-size:13px;font-weight:500;line-height:27px;text-align:right}
+#ph{position:absolute;top:24px;bottom:0;width:3px;background:var(--ink);pointer-events:none}
+.hero #roll{background:var(--bg);padding:6px;border-radius:10px}
+summary{cursor:pointer;min-height:44px}summary h2{display:inline}#les button{margin:4px 0 10px}
+[hidden]{display:none!important}
+@media(max-width:760px){.two,.three{grid-template-columns:minmax(0,1fr)}.three{gap:20px}}
+@media(max-width:520px){dl{grid-template-columns:minmax(0,1fr)}dd{border:0;padding-top:0}#syl div{grid-template-columns:minmax(0,1fr) 60px 24px}}
+</style>
+</head>
+<body>
+<header class="band hero">
+<div class="in"><h1>Composing desk</h1>
+<p style="margin-top:14px">Every song is a few simple parts stacked together. Press play, switch parts on and off, and draw your own melody below.</p>
+<div class="row" style="align-items:center;margin-bottom:16px"><button class="main" id="play">Play the loop</button><span class="row" id="parts" role="group" aria-label="Parts playing"></span></div>
+<div class="scroll" id="wrap"><div id="roll"></div></div>
+<p class="sm" style="margin:10px 0 14px">Each column is half a beat; higher rows are higher notes. <b>Outlined cells fit the chord</b> and sound settled. The others add tension.</p>
+<div class="two"><div><label for="bpm">Tempo: <output id="bpmOut" for="bpm"></output></label><input type="range" id="bpm" min="50" max="150"></div>
+<div><b style="display:block;margin-bottom:7px">Melody</b><div class="row"><button id="sug">Suggest a melody</button><button id="clr">Clear it</button><button id="undo">Undo</button></div></div></div>
+<nav class="links" aria-label="Sections"><a href="#lessons">Lessons</a><a href="#chords">Chords</a><a href="#layers">Layering</a><a href="#build">Build a song</a><a href="#length">Length</a><a href="controls.html">Every control</a><a href="#practice">Practice</a></nav></div>
+</header>
+
+<main>
+<section class="band deep" id="lessons"><div class="in"><h2>Eight ideas behind almost every song</h2><p>Press each button to hear the idea on the desk above. The last line shows where it lives in ACE-Step.</p><div class="three" id="les"></div></div></section>
+
+<section class="band" id="chords"><div class="in"><h2>Choose chords, then make ACE-Step follow them</h2>
+<p>A chord is three or four notes played together. A handful of them in a repeating order is a progression, and it sets the mood of the whole song. </p><p>Neither ACE-Step version has a chord box, and typing “Am F C G” in the prompt is not a documented control. What works is <strong>audio</strong>: give ACE-Step a plain recording of the chords and ask it to restyle that. Make one here, or record yourself on guitar.</p>
+<div class="two"><div>
+<div class="ctl"><b>Progressions to try</b><div class="row" id="progs" role="group" aria-label="Chord progressions"></div></div>
+<label for="ch">Chords, one per bar</label><input type="text" id="ch" autocomplete="off" spellcheck="false"><p class="sm" id="chErr" role="status" style="color:var(--rose);margin:6px 0 0"></p>
+<div id="chart"></div>
+<div class="row"><button id="down">Lower key</button><button id="up">Higher key</button></div>
+<div class="row" style="margin-top:14px"><button id="play2">Play the loop</button><button class="main" id="save">Save guide track (WAV)</button></div><p class="soft sm" id="chNote" role="status" style="margin-top:10px"></p></div>
+<div><h3 id="chHow"></h3><ol id="chSteps"></ol>
+<p class="soft sm">Chords will follow the guide loosely. Raise the strength if they drift; lower it if the result sounds like the plain guide track. The strengths are my starting points, so expect to adjust them.</p></div></div>
+</div></section>
+
+<section class="band deep" id="layers"><div class="in"><h2>Overlap instruments without making mud</h2>
+<div class="three">
+<div><h3>Give each a different job</h3><p>One plays rhythm (tabla), one holds the low end (bass), one fills the middle (guitar or harmonium), one carries the melody (voice or whistle). Two lead melodies at once will fight.</p></div>
+<div><h3>Let them answer each other</h3><p>Put the whistle or flute in the gaps between sung lines. Write “flute answers the vocal between lines” in the prompt.</p></div>
+<div><h3>Add one at a time</h3><p>Start with two instruments. Bring in one or two more per section, so the final chorus feels biggest. Then drop to one in the bridge.</p></div></div>
+<div class="two" style="margin-top:32px"><div class="ln"><h3>What each version can do</h3><p id="layVer"></p></div><div class="ln"><h3>Pairs worth trying</h3><p>Whistle + acoustic guitar for loneliness. Harmonium + tabla for ghazal. Piano + strings for film drama. Rhodes + vinyl drums for late night. Harmonium + distorted guitar for Sufi rock.</p></div></div>
+</div></section>
+
+<section class="band" id="build"><div class="in"><h2>Build a full song</h2><p>Now stretch those parts over a whole song. Pick a style and a length, then decide who plays when. This writes the prompt and settings for ACE-Step.</p>
+<div class="ctl"><b>Style</b><div class="row" id="styles" role="group" aria-label="Style"></div><p class="soft" id="feel" style="margin-top:9px"></p></div>
+<div class="ctl"><label for="mins">Length: <output id="minsOut" for="mins"></output></label><input type="range" id="mins" min="1" max="10" step="1"><p class="soft sm" id="lenNote"></p></div>
+<div class="ctl"><b>Who plays when</b><p class="soft sm" style="margin-bottom:8px">Each column is a section, each row an instrument. Tap a cell to add or remove it. Two or more lit cells in a column overlap.</p>
+<div class="scroll"><table id="grid"></table></div><div class="row" style="margin-top:10px"><button id="resetGrid">Reset instruments</button><button id="sparse">Strip it back</button><button id="full">Everyone plays</button></div></div>
+<div class="out"><h2>Paste this into ACE-Step</h2><p id="where"></p>
+<div class="two"><div><div class="hd"><label for="oTags" id="tagLab"></label><button data-copy="oTags">Copy</button></div><textarea id="oTags" rows="9" readonly></textarea>
+<h3 style="margin-top:18px">Settings</h3><dl id="oSet"></dl></div>
+<div><div class="hd"><label for="oLyr">Lyrics box</label><button data-copy="oLyr">Copy</button></div><textarea id="oLyr" rows="22" readonly></textarea></div></div></div>
+</div></section>
+
+<section class="band deep" id="length"><div class="in"><h2>From 1 minute to 10</h2>
+<div class="two"><div><p><strong>v1 makes up to 4 minutes. Version 1.5 makes up to 10.</strong> Beyond about 4 minutes, the extra time comes from solos, interludes and repeated sections, which the builder adds for you.</p>
+<p>The developers call 30 seconds to 4 minutes the stable range. Very long songs can repeat or lose their structure, so expect more failed takes.</p>
+<h3>A safer way to go long</h3><ol><li>Make a 3 to 4 minute version you love.</li><li id="longStep"></li><li>Add one part at a time, and keep only the good ones.</li></ol></div>
+<div><h3>Longest song in 1.5, by graphics memory</h3><dl><dt>Up to 4 GB</dt><dd>6 minutes</dd><dt>4 to 20 GB</dt><dd>10 minutes, or 8 with the language model on</dd><dt>20 to 24 GB</dt><dd>8 minutes</dd><dt>24 GB or more</dt><dd>10 minutes</dd></dl>
+<p class="soft sm" style="margin-top:10px">These are the app’s own limits. Its slider adjusts to your graphics card. Macs use shared memory, so their limits vary.</p></div></div>
+</div></section>
+
+<section class="band deep" id="practice"><div class="in"><h2>Seven short sessions</h2>
+<p>About 20 minutes each. Change <strong>one thing at a time</strong>, or you can’t tell what made the difference.</p>
+<ol><li><strong>Tempo.</strong> Play the beat alone at 60, 80 and 110. Walk to it. Which speed feels like your song?</li>
+<li><strong>Chords.</strong> Play all six progressions. Write one word for how each feels.</li>
+<li><strong>Melody.</strong> Clear the board. Write 4 bars with only outlined cells, then change two notes to other cells.</li>
+<li><strong>Motif.</strong> Write a 3-note idea in bar 1. Repeat it in bars 2 and 3, and change it in bar 4.</li>
+<li><strong>Layers.</strong> Add one part at a time. Stop when a new part makes it worse, and take that one out.</li>
+<li><strong>ACE-Step, one change.</strong> Save your loop as a guide track and restyle it twice. Change only the style.</li>
+<li><strong>Full song.</strong> Build a 3-minute plan, generate four takes, and repaint the weakest 20 seconds.</li></ol>
+<p><strong>In ACE-Step, always make 1-minute drafts first</strong> and write down the seed of every take you like.</p>
+<p class="soft sm">Settings and limits come from the ACE-Step v1 and 1.5 source code and guides. Style recipes and chord choices are mine. I haven’t generated audio with these recipes, so treat them as starting points.</p>
+</div></section>
+</main>
+<div hidden><p id="verNote"></p><p id="setIntro"></p><dl id="set1"></dl><dl id="set2"></dl><dl id="fix"></dl><div id="syl"></div></div>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const LY={od:`[Verse 1]
+-
+-
+-
+-
+-
+-
+-
+-
+[Verse 2]
+-
+-
+-
+-
+-
+-
+-
+-
+[Chorus]
+-
+-
+-
+-
+[Verse 3]
+-
+-
+-
+-
+-
+-
+-
+-
+[Bridge]
+-
+-
+-
+-
+`};
+// instrument: [name, energy level at which it enters]; level 9 = lead, instrumental sections only
+const ST=[
+{n:'Acoustic heartbreak',bpm:72,key:'A minor',ch:'Am F C G',f:'One guitar and a lonely whistle.',g:'acoustic ballad',m:'melancholic, intimate, longing',v:'soft, breathy male vocal',x:'warm, close and natural',i:[['acoustic guitar',1],['whistling',9],['piano',2],['bass',3],['soft drums',3],['strings',4]]},
+{n:'90s Bollywood romance',bpm:86,key:'D minor',ch:'Dm Bb C Dm',f:'Big melody, dholak groove and sweeping strings.',g:'1990s Bollywood romantic film song',m:'romantic, nostalgic, yearning',v:'smooth, expressive male playback vocal',x:'lush, bright, vintage film production',i:[['acoustic guitar',1],['bansuri flute',9],['dholak',2],['bass',2],['string section',3],['santoor',3]]},
+{n:'Ghazal',bpm:68,key:'E minor',ch:'Em Am B7 Em',f:'Slow and poetic. Every note has room.',g:'traditional Urdu ghazal',m:'poetic, sorrowful, contemplative',v:'mature male vocal with subtle ornamentation',x:'warm, intimate mehfil recording',i:[['harmonium',1],['tabla',2],['sarangi',9],['acoustic guitar',3],['tanpura drone',1]]},
+{n:'Sufi rock',bpm:92,key:'B minor',ch:'Bm G A Bm',f:'Quiet verses that burst open in the chorus.',g:'Sufi rock',m:'devotional, intense, soaring',v:'powerful, raspy male vocal',x:'wide, live, punchy band sound',i:[['harmonium',1],['clean electric guitar',2],['electric guitar solo',9],['bass guitar',2],['rock drums',3],['distorted guitar',3],['choir',4]]},
+{n:'Lo-fi night',bpm:76,key:'F major',ch:'Fmaj7 Em7 Dm7 Cmaj7',f:'Half asleep at 3 am.',g:'lo-fi hip-hop',m:'dreamy, sleepy, wistful',v:'quiet, close male vocal',x:'dusty vinyl crackle, soft and muffled',i:[['Rhodes piano',1],['whistling',9],['boom-bap drums',2],['round bass',2],['clean guitar',3]]},
+{n:'Piano and strings',bpm:66,key:'C minor',ch:'Cm Ab Eb Bb',f:'Film-ending drama that builds slowly.',g:'cinematic piano ballad',m:'heartbreaking, dramatic, building',v:'emotional male tenor vocal',x:'spacious, polished, orchestral',i:[['piano',1],['solo cello',9],['string section',3],['double bass',3],['timpani',4],['choir',4]]},
+{n:'Hopeful indie folk',bpm:100,key:'G major',ch:'G D Em C',f:'Bright, open and hopeful.',g:'indie folk pop',m:'hopeful, warm, uplifting',v:'bright, friendly male vocal',x:'organic, crisp, live feel',i:[['strummed acoustic guitar',1],['whistling',9],['ukulele',2],['bass',2],['hand claps and drums',3],['backing vocals',4]]},
+{n:'Night-drive synth',bpm:112,key:'F# minor',ch:'F#m D A E',f:'Loneliness with neon lights and a pulse.',g:'80s-inspired synthwave pop',m:'nostalgic, driving, bittersweet',v:'airy male vocal with reverb',x:'glossy, wide, retro production',i:[['synth pads',1],['lead synth',9],['synth bass',2],['drum machine',2],['arpeggiated synth',3],['electric guitar',4]]},
+{n:'Violin and dholak rock',bpm:140,key:'A minor',ch:'Am F C G',f:'Violin carries the melody, electric guitar adds weight, dholak and drums drive it. For a sadder feel, lower the tempo to 90.',g:'Indian fusion rock',m:'passionate, longing, energetic',v:'expressive male vocal',x:'punchy, wide and live',i:[['clean electric guitar',1],['lead violin',9],['dholak',2],['bass guitar',2],['rock drums',3],['distorted electric guitar',4]]}];
+const LAY={1:'I V1 C O',2:'I V1 V2 C O',3:'I V1 V2 C W B C O',4:'I V1 V2 C W V3 B C O',5:'I V1 V2 C W V3 B C S C O',6:'I V1 V2 C W V3 C B S C C O',7:'I V1 C V2 C W V3 C N B S C C O',8:'I V1 C V2 C W V3 C N B C S V1 C C O',9:'I V1 C V2 C W V3 C N B C S V1 C N C O',10:'I V1 C V2 C W V3 C N B C S V1 C N V2 C C O'};
+const NM={I:'Intro',V1:'Verse 1',V2:'Verse 2',V3:'Verse 3',C:'Chorus',B:'Bridge',W:'Break',S:'Solo',N:'Interlude',O:'Outro'},EN={I:1,V1:1,V2:2,V3:2,C:3,B:1,W:2,S:3,N:1,O:1};
+const PR=[['Sad and simple','Am F C G','A minor'],['Heavier sorrow','Am G F E','A minor'],['Unresolved longing','Dm Bb F C','D minor'],['Bittersweet','C G Am F','C major'],['Late-night jazz','Dm7 G7 Cmaj7 Am7','C major'],['Ghazal colour','Em Am B7 Em','E minor']];
+let S={v:'15',st:8,min:3,w:'o',s:'d',src:LY.od,off:{},ch:ST[8].ch,key:ST[8].key,bpm:140,L:{bass:1,chords:1,beat:1,mel:1},mel:null,sd:3,ins:1};
+const PT=[['beat','Beat'],['bass','Bass'],['chords','Chords'],['arp','Picked guitar'],['str','Strings'],['mel','Melody'],['ans','Whistle reply']];
+const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const mmss=s=>{s=Math.round(s);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+const press=(sel,f)=>$$(sel+' button').forEach(b=>b.setAttribute('aria-pressed',!!f(b)));
+
+function parse(){
+  const o={};let k=null;
+  for(const l of S.src.split('\n')){
+    const m=l.trim().match(/^\[\s*(verse|chorus|bridge)?\s*(\d)?.*\]$/i);
+    if(m){k=m[1]?(/^v/i.test(m[1])?'V'+(m[2]||1):m[1][0].toUpperCase()):null;if(k&&o[k])k=null;else if(k)o[k]=[];}
+    else if(k&&l.trim())o[k].push(l.trim());
+  }
+  return o;
+}
+function plan(){
+  const ly=parse(),st=ST[S.st],isI=k=>'IWSNO'.includes(k);
+  let secs=LAY[S.min].split(' ').filter(k=>isI(k)||ly[k]?.length);
+  const bars=S.min*S.bpm/4,sung=secs.filter(k=>!isI(k)),sb=sung.reduce((a,k)=>a+2*ly[k].length,0),nI=secs.length-sung.length;
+  let each=(bars-sb)/nI;if(each<2)secs=sung;
+  let t=0;const last=secs.lastIndexOf('C'),cnt={};
+  const out=secs.map((k,i)=>{const b=isI(k)?each:2*ly[k].length,at=t;t+=b*240/S.bpm;cnt[k]=(cnt[k]||0)+1;return{k,id:k+cnt[k],at,inst:isI(k),en:i===last&&cnt.C>1?4:EN[k],lines:ly[k]||[]}});
+  return{secs:out,total:t,ly};
+}
+const lit=(ins,s)=>{const o=S.off[ins[0]+'|'+s.id];if(o!==undefined)return o;return ins[1]===9?(s.inst&&s.k!=='N')||(!!S.ins&&s.k==='C'):s.en>=ins[1]};
+const list=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a.at(-1);
+
+function render(){
+  const st=ST[S.st],v1=S.v==='1';
+  if(v1&&S.min>4)S.min=4;
+  press('#styles',b=>+b.dataset.i===S.st);
+  $('#verNote').textContent=v1?'v1 opens at port 7865 and has boxes named “Tags” and “Lyrics”. Longest song: 4 minutes.':'Version 1.5 opens at port 7860 and has boxes named “Music Caption” and “Key”. Longest song: 10 minutes. Not sure which you have? Look for the word “Caption”.';
+  $('#feel').textContent=st.f;$('#mins').max=v1?4:10;$('#mins').value=S.min;$('#minsOut').textContent=S.min+(S.min>1?' minutes':' minute');
+  const {secs,total}=plan();
+  $('#lenNote').textContent=total>S.min*60+8?`At ${S.bpm} BPM this plan needs about ${mmss(total)}. The app may rush or cut them, so choose a longer length.`:S.min>4?'This plan adds solos, interludes and repeats to fill the time.':'Section times are estimates at '+S.bpm+' BPM. The app will not follow them exactly.';
+  $('#grid').innerHTML='<thead><tr><th scope="col"><span class="soft">Instrument</span></th>'+secs.map(s=>`<th scope="col">${NM[s.k]}<small>${mmss(s.at)}</small></th>`).join('')+'</tr></thead><tbody>'+st.i.map(x=>`<tr><th scope="row">${x[0]}</th>`+secs.map(s=>`<td><button data-k="${x[0]}|${s.id}" aria-pressed="${lit(x,s)}" aria-label="${x[0]}, ${NM[s.k]} at ${mmss(s.at)}"></button></td>`).join('')+'</tr>').join('')+'</tbody>';
+  const used=st.i.filter(x=>secs.some(s=>lit(x,s))).map(x=>x[0]);
+  const on=s=>st.i.filter(x=>lit(x,s)).map(x=>x[0]);
+  let tags,ly;
+  if(v1){
+    tags=[st.g,...st.m.split(', '),...used,...(S.ins?[]:[st.v]),...st.x.split(', '),S.ins?'instrumental':'Hindi',S.bpm+' bpm',st.key].join(', ');
+    ly=S.ins?'[instrumental]':secs.map(s=>s.inst?({I:'[intro]',O:'[outro]'}[s.k]||'[inst]'):`[${NM[s.k].toLowerCase().replace(/ \d/,'')}]\n${s.lines.join('\n')}`).join('\n\n');
+  }else{
+    const seen=new Set,ev=[];
+    secs.forEach((s,i)=>{const nw=on(s).filter(n=>!seen.has(n));nw.forEach(n=>seen.add(n));
+      if(nw.length)ev.push(i?`${list(nw)[0].toUpperCase()+list(nw).slice(1)} ${nw.length>1||/[^s]s$/.test(nw[0])?'join':'joins'} in ${s.k==='C'&&s.id!=='C1'?'a later chorus':'the '+(NM[s.k].replace(/verse (\d)/i,(_,n)=>['first','second','third'][n-1]+' verse')).toLowerCase()}.`:`Opens with ${list(nw)}.`)});
+    const br=secs.find(s=>s.k==='B'),bo=br&&on(br);
+    tags=`A ${st.m} ${st.g}${S.ins?', instrumental with no vocals':' sung in Hindi by a '+st.v}. ${ev.join(' ')}${bo?.length===1?` The bridge drops to just ${bo[0]}.`:''} The sound is ${st.x}.`.replace(/^A (?=[aeiou])/,'An ');
+    ly=secs.map(s=>{const a=on(s),lead=st.i.find(x=>x[1]===9&&lit(x,s));
+      const d=s.inst?(lead?lead[0]:a[0]||''):a.length===1?a[0]:s.en===4?'full arrangement':s.k==='B'?'intimate':'';
+      const nm={W:'Instrumental',S:'Solo',N:'Interlude'}[s.k]||NM[s.k];return`[${nm}${d?' - '+d:''}]`+(s.lines.length&&!S.ins?'\n'+s.lines.join('\n'):'')}).join('\n\n');
+  }
+  $('#oTags').value=tags;$('#oLyr').value=ly;$('#tagLab').textContent=v1?'Tags':'Music Caption';
+  $('#where').textContent=v1?'Tags are for the whole song. v1 has no control for who plays in each section, so the grid only decides which instruments are named.':'Choose Custom mode. Open Optional Parameters and untick each Auto box first, because BPM, Key, Language and Duration stay locked until you do. The caption describes how the arrangement grows; short tags in the lyrics mark each section.';
+  const dl=a=>a.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('');
+  $('#oSet').innerHTML=dl(v1?[['Audio Duration',S.min*60+' seconds'],['Infer Steps','27 for drafts, 60 for a keeper'],['Guidance Scale','15'],['Manual seeds','Pick any number, such as 42, and keep it'],['Everything else','Leave as it is']]
+  :[['Audio Duration',S.min*60+' seconds'],['BPM',S.bpm],['Key',st.key],['Time Signature','4 (4/4)'],S.ins?['Instrumental','Leave it unticked. Ticking it replaces these section tags']:['Vocal Language','hi'],['Batch Size','2, to compare takes'],['Seed','Any number, such as 42. Untick Random Seed'],['Think','On, if your graphics card allows it']]);
+  // syllables
+  // version-specific text
+  $('#chHow').textContent=v1?'Then, in v1':'Then, in 1.5';
+  $('#chSteps').innerHTML=(v1?['Tick <b>Enable Audio2Audio</b> and upload the guide track as Reference Audio.','Set <b>Refer audio strength</b> to about 0.3. Higher follows the guide more closely.','Paste the tags and lyrics from the builder, then Generate.','The song will be <b>exactly as long as the guide track</b>. The duration slider is ignored, so set the length in the builder before saving.']
+  :['Choose <b>Remix</b> mode and upload the guide track as Source Audio. Don’t use Reference Audio: that copies the sound, not the chords.','The app sets <b>Remix Strength</b> to 0. Move it to about 0.5, and raise it if the chords drift. Set <b>Cover Strength</b> to 0 or 0.1.','Paste the caption and lyrics, and set the same BPM and key as your guide.','Found a good take? Use it as the new Source Audio and remix it into other styles. The chords and melody carry over.']).map(x=>`<li>${x}</li>`).join('');
+  $('#layVer').innerHTML=v1?'v1 takes one list of instruments for the whole song. To build layers, use fewer tags for a quiet version, then <b>Repaint</b> the chorus with more instruments in the tags. For true control of separate layers, use 1.5.':'The caption and section tags guide who plays when. For real layer-by-layer control, load the <b>base</b> model. <b>Lego</b> adds one track to your song, <b>Extract</b> pulls one out, and <b>Complete</b> builds a band around a bare vocal. Track choices include drums, percussion, bass, guitar, keyboard, strings, synth, brass, woodwinds and backing vocals. The default turbo model doesn’t have these modes. With 8 GB, use the standard base model, not XL, which needs at least 12 GB.';
+  $('#longStep').innerHTML=v1?'Use the <b>Extend</b> tab with Right Extend Length at 30 seconds. Stay within 4 minutes in total; use 1.5 for anything longer.':'Use <b>Repaint</b> to continue the ending. It works on 3 to 90 seconds at a time.';
+  $('#setIntro').textContent=v1?'These are the names you will see in v1.':'These are the names you will see in 1.5.';
+  $('#set1').innerHTML=dl(v1?[['Tags','The biggest influence on sound. Be specific about genre, voice, instruments and mood.'],['Lyrics','Words plus [verse], [chorus], [bridge]. Use [inst] for no singing.'],['Audio Duration','30 to 240 seconds. −1 picks at random.'],['Manual seeds','The dice roll. Same seed and settings give a repeatable result.'],['Infer Steps','How long it refines. 27 is quick, 60 is the default.'],['Guidance Scale','How strictly it follows you. Default 15. Try 10 to 20.']]
+  :[['Music Caption','The biggest influence on sound. Leave BPM and key out of it; they have their own boxes.'],['Lyrics','Words plus section tags. (Brackets) add backing vocals.'],['BPM and Key','Strong hints, not exact orders. Common keys work best.'],['Audio Duration','10 to 600 seconds. −1 lets it choose.'],['Seed','The dice roll. Fix it while you compare settings.'],['Think','Lets a language model plan the song first. Turn it off if you want full control.'],['Inference Steps','8 on turbo, 50 on the slower, more detailed sft model.']]);
+  $('#set2').innerHTML=dl(v1?[['Scheduler Type','Euler is recommended. Heun is slower.'],['CFG Type','APG is recommended.'],['ERG boxes','On for tag and diffusion. They loosen the prompt for variety.'],['Guidance Text / Lyric','For unclear words: set CFG Type to cfg, then try 5.0 and 1.5.'],['Granularity Scale','Default 10. Higher can reduce artifacts.'],['Guidance Interval','Default 0.5. Guides only the middle steps.'],['OSS Steps','The app itself says this is not well tested.'],['Lora','The supplied one is for Chinese rap. Keep “none”.']]
+  :[['Shift','3.0 for turbo. Higher favours structure, lower favours detail.'],['Guidance Scale','Only works on sft and base models. Default 7.'],['Inference Method','ode is the default. sde adds more randomness.'],['LM Temperature','Default 0.85. Higher makes the planning wilder.'],['LM Codes Strength','Default 1.0. Lower lets the sound drift from the plan.'],['LM Top-K, Top-P, CFG','Fine at their defaults.'],['LoRA','For a style you trained yourself.']]);
+  $('#fix').innerHTML=dl(v1?[['…I want small changes','<b>Retake</b> with variance 0.2. Go to 0.5 for bigger changes.'],['…one part is bad','<b>Repainting</b>: set its start and end times.'],['…one word is wrong','<b>Edit</b>, only_lyrics. Change one line at a time.'],['…I want another genre','<b>Edit</b>, remix, with new tags. This can also change the melody.'],['…Hindi sounds off','Use Devanagari. Shorten the line. Try another seed.'],['…it ignores an instrument','Name it earlier in the tags and remove two others.']]
+  :[['…I want small changes','Keep the same seed, tick <b>Retake</b> and set variance to 0.05–0.15. If Think was on, first copy the song’s LM Codes into LM Codes Hints and turn Think off.'],['…one part is bad','<b>Repaint</b>: set its start and end times.'],['…one word is wrong','<b>Repaint</b> only that line, with the corrected lyrics.'],['…I want another genre','<b>Remix</b> it with a new caption. Start at 0.5; go lower for a wilder change.'],['…Hindi sounds off','Set Vocal Language to hi. Try the other script. Shorten the line.'],['…it ignores an instrument','Name it earlier in the caption, or add it with <b>Lego</b>.']]);
+  chords();
+  try{localStorage.aceCompose=JSON.stringify(S)}catch{}
+}
+
+// ---- chords ----
+const NT=['C','C#','D','Eb','E','F','F#','G','Ab','A','Bb','B'],PC={C:0,D:2,E:4,F:5,G:7,A:9,B:11};
+const Q={'':[0,4,7],m:[0,3,7],'7':[0,4,7,10],maj7:[0,4,7,11],m7:[0,3,7,10],sus2:[0,2,7],sus4:[0,5,7],dim:[0,3,6],add9:[0,4,7,14]};
+function parseCh(t){return t.trim().split(/[\s,|\-–]+/).filter(Boolean).map(c=>{const m=c.match(/^([A-Ga-g])([#b]?)(maj7|m7|sus2|sus4|dim|add9|m|7)?$/);if(!m)return{bad:c};const r=(PC[m[1].toUpperCase()]+(m[2]==='#'?1:m[2]==='b'?11:0))%12;return{r,q:m[3]||'',n:NT[r]+(m[3]||''),t:m[1].toUpperCase()+m[2]+(m[3]||'')}})}
+function chords(){
+  if(document.activeElement!==$('#ch'))$('#ch').value=S.ch;
+  const c=parseCh(S.ch),bad=c.find(x=>x.bad);
+  $('#chErr').textContent=bad?`I can’t read “${bad.bad}”. Try forms like Am, F, G7, Cmaj7 or Dsus4.`:c.length?'':'Type at least one chord.';
+  $('#play').disabled=$('#save').disabled=!!bad||!c.length||c.length>32;
+  if(!bad)$('#chart').innerHTML=c.slice(0,32).map(x=>`<div><b>${x.t}</b><span class="soft">${Q[x.q].map(i=>NT[(x.r+i)%12]).join(' ')}</span></div>`).join('');
+  press('#progs',b=>PR[b.dataset.i][1]===S.ch);press('#parts',b=>S.L[b.dataset.p]);
+  $('#bpm').value=S.bpm;$('#bpmOut').textContent=S.bpm+' beats per minute';$('#play2').disabled=$('#play').disabled;if(!bad&&c.length)roll(c.slice(0,8));
+  $('#chNote').textContent=`Guide: ${S.ch}, ${S.key}, ${S.bpm} BPM, ${S.min}:00 long. It saves exactly the parts you hear, so switch off the melody if you want chords only. Length comes from the builder.`;
+}
+const NKEY=k=>{const m=k.match(/^([A-G][#b]?) (.*)$/);return[parseCh(m[1])[0].r,m[2]]};
+const scale=()=>{const [t,q]=NKEY(S.key),b=t<4?72:60;return(q==='minor'?[0,2,3,5,7,8,10,12]:[0,2,4,5,7,9,11,12]).map(i=>b+t+i)};
+const inCh=(m,x)=>Q[x.q].some(i=>(x.r+i)%12===m%12);
+function suggest(){ // a short idea, repeated and varied; strong beats land on chord notes
+  const c=parseCh(S.ch).slice(0,8);if(!c.length||c.some(x=>x.bad))return;
+  let sd=S.sd*7919+11;const rn=n=>{sd=sd*16807%2147483647;return sd%n},sc=scale();
+  const near=(d,x)=>{const a=[0,1,2,3,4,5,6,7].filter(i=>inCh(sc[i],x));return a.length?a.sort((p,q)=>Math.abs(p-d)-Math.abs(q-d))[0]:d};
+  const R=[[0,2,3,4],[0,3,4],[0,1,2,4],[1,2,4]][rn(4)],mv=R.map(()=>rn(3)-1);let at=2+rn(4);
+  S.mel=Array(64).fill(null);
+  c.forEach((x,b)=>{let d=near(at,x);const end=b===c.length-1;R.forEach((s,j)=>{if(j)d=Math.max(0,Math.min(7,d+(mv[j]||(b%2?1:-1))));if(s%4===0)d=near(d,x);S.mel[b*8+s]=d});if(end)S.mel[b*8+4]=near(0,x);at=Math.max(0,Math.min(7,d+(b%2?-1:1)))});
+}
+function roll(c){
+  const sc=scale(),n=c.length*8;
+  $('#roll').style.gridTemplateColumns='30px repeat('+n+',minmax(0,1fr))';$('#roll').style.minWidth=Math.max(680,n*21)+'px';
+  $('#roll').innerHTML='<span></span>'+c.map(x=>`<span style="grid-column:span 8">${x.t}</span>`).join('')+[7,6,5,4,3,2,1,0].map(d=>`<span class="nn">${NT[sc[d]%12]}</span>`+Array.from({length:n},(_,i)=>`<button data-c="${i},${d}" class="${inCh(sc[d],c[i>>3])?'t':''}${i&&i%8===0?' b':''}" aria-pressed="${S.mel[i]===d}" aria-label="${NT[sc[d]%12]}, bar ${(i>>3)+1}, step ${i%8+1}"></button>`).join('')).join('')+'<div id="ph" hidden></div>';
+}
+const SR=22050;
+function loop(){
+  const c=parseCh(S.ch),bpm=S.bpm,beat=60/bpm,N=Math.round(c.length*4*beat*SR),o=new Float32Array(N);
+  const sus=(t,midi,dur,a,h,at,vib)=>{const f=440*2**((midi-69)/12),s=Math.round(t*SR),n=Math.floor(dur*SR),A=at*SR,Z=.12*SR;let ph=0;for(let i=0;i<n;i++){ph+=6.28318*f*(1+vib*Math.sin(34*i/SR))/SR;let y=0;for(let k=1;k<=h;k++)y+=Math.sin(ph*k)/(k*k);o[(s+i)%N]+=y*a*Math.min(1,i/A,(n-i)/Z)}};
+  const note=(t,midi,dur,a,h)=>{const f=440*2**((midi-69)/12),s=Math.round(t*SR),n=Math.floor(dur*SR);
+    for(let i=0;i<n;i++){const x=i/SR,e=Math.min(1,i/90)*Math.exp(-x*2.2)*Math.min(1,(n-i)/400);let y=0;for(let k=1;k<=h;k++)y+=Math.sin(6.28318*f*k*x)*Math.exp(-x*k)/k;o[(s+i)%N]+=y*e*a}};
+  const hit=(t,kick)=>{const s=Math.round(t*SR),n=kick?SR*.16:SR*.05;let seed=s+1;for(let i=0;i<n;i++){seed=(seed*16807)%2147483647;const x=i/SR;o[(s+i)%N]+=kick?.5*Math.sin(6.28*(48*x+3*(1-Math.exp(-x*30))))*Math.exp(-x*22):.09*(seed/1073741823.5-1)*Math.exp(-x*70)}};
+  c.forEach((x,b)=>{const t=b*4*beat,tones=Q[x.q].map(i=>{let m=x.r+i+48;while(m<52)m+=12;while(m>67)m-=12;return m}).sort((a,b)=>a-b);
+    if(S.L.chords)for(const [bt,a] of [[0,.13],[1.5,.07],[2,.1],[3,.07]])tones.concat(tones[0]+12).forEach((m,j)=>note(t+bt*beat+j*.014,m,beat*2.4,a,5));
+    if(S.L.arp)[0,1,2,3,2,1,2,1].forEach((k,j)=>note(t+j*beat/2,(tones.concat(tones[0]+12))[k%4]+12,beat*1.6,.13,4));
+    if(S.L.str)tones.forEach(m=>sus(t,m+12,beat*4.05,.055,5,.35,.002));
+    if(S.L.bass)for(const bt of [0,2])note(t+bt*beat,36+x.r-(x.r>7?12:0),beat*1.8,.24,3);
+    if(S.L.beat)for(let q=0;q<4;q++){if(q%2===0)hit(t+q*beat,true);hit(t+(q+.5)*beat,false);if(q%2)hit(t+q*beat,false)}
+    const sc=scale();
+    if(S.L.mel)for(let k=0;k<8;k++){const g=(b%8)*8+k,d=S.mel[g];if(d!==null){let n=1;while(k+n<8&&n<4&&S.mel[g+n]===null)n++;sus(t+k*beat/2,sc[d],n*beat/2,.21,4,.02,.003)}}
+    if(S.L.ans){const a=sc.filter(m=>inCh(m,x)),u=a.at(-1)??sc[4];[[6,a.at(-2)??u],[7,u]].forEach(([k,m])=>sus(t+k*beat/2,m+12,beat*(k===7?.7:.45),.1,1,.03,.006))}
+  });
+  let p=0;for(const v of o)p=Math.max(p,Math.abs(v));for(let i=0;i<N;i++)o[i]*=.8/p;return o;
+}
+function wav(o,sec){
+  const n=Math.round(sec*SR),b=new ArrayBuffer(44+n*2),d=new DataView(b),w=(p,s)=>{for(let i=0;i<s.length;i++)d.setUint8(p+i,s.charCodeAt(i))};
+  w(0,'RIFF');d.setUint32(4,36+n*2,true);w(8,'WAVEfmt ');d.setUint32(16,16,true);d.setUint16(20,1,true);d.setUint16(22,1,true);d.setUint32(24,SR,true);d.setUint32(28,SR*2,true);d.setUint16(32,2,true);d.setUint16(34,16,true);w(36,'data');d.setUint32(40,n*2,true);
+  const fade=2*SR;for(let i=0;i<n;i++)d.setInt16(44+i*2,o[i%o.length]*Math.min(1,(n-i)/fade)*32767,true);return new Blob([b],{type:'audio/wav'});
+}
+let ac,node;
+let t0=0,dur=1,raf;
+const lab=t=>{$('#play').textContent=$('#play2').textContent=t};
+const tick=()=>{const p=$('#ph'),c=$('#roll [data-c="0,0"]'),z=$('#roll');if(node&&p&&c){const n=parseCh(S.ch).length,k=Math.min(n,8),bar=(ac.currentTime-t0)/dur%1*n%8;p.hidden=bar>k;const L=c.offsetLeft;p.style.left=L+bar/k*(z.clientWidth-L-6)+'px'}raf=node&&requestAnimationFrame(tick)};
+const stop=()=>{if(node){node.stop();node=null}cancelAnimationFrame(raf);if($('#ph'))$('#ph').hidden=true;lab('Play the loop')};
+const play=(at=0)=>{try{ac??=new AudioContext();ac.resume();const o=loop(),b=ac.createBuffer(1,o.length,SR);b.copyToChannel(o,0);dur=b.duration;node=ac.createBufferSource();node.buffer=b;node.loop=true;node.connect(ac.destination);t0=ac.currentTime-at*dur;node.start(0,at*dur);lab('Stop');tick()}catch{$('#chNote').textContent='This browser blocked audio. Try opening the page in Chrome.'}};
+const redo=()=>{if(node){const at=(ac.currentTime-t0)/dur%1;stop();if(!$('#play').disabled)play(at)}};
+$('#play').onclick=$('#play2').onclick=()=>node?stop():play();
+const hist=[],keep=()=>{hist.push([...S.mel]);if(hist.length>50)hist.shift()};
+$('#roll').onclick=e=>{const b=e.target.closest('button');if(b){keep();const [i,d]=b.dataset.c.split(',').map(Number);S.mel[i]=S.mel[i]===d?null:d;S.L.mel=1;render();$('#roll [data-c="'+b.dataset.c+'"]').focus({preventScroll:true});redo()}};
+$('#undo').onclick=()=>{if(hist.length){S.mel=hist.pop();render();redo()}};
+$('#clr').onclick=()=>{keep();S.mel=Array(64).fill(null);render();redo()};
+$('#sug').onclick=()=>{keep();S.sd++;suggest();S.L.mel=1;render();redo()};
+$('#parts').innerHTML=PT.map(p=>`<button data-p="${p[0]}">${p[1]}</button>`).join('');
+$('#parts').onclick=e=>{const b=e.target.closest('button');if(b){S.L[b.dataset.p]=!S.L[b.dataset.p];render();redo()}};
+$('#bpm').oninput=e=>{S.bpm=+e.target.value;render()};$('#bpm').onchange=redo;
+const LS=[
+['Tempo is the heartbeat','Tempo counts beats per minute. Around 60 to 80 feels heavy or tender, 90 to 115 feels like walking, and above 120 makes people move.',[['Slow, 66',{bpm:66,L:{beat:1}}],['Fast, 120',{bpm:120,L:{beat:1}}]],'BPM box in 1.5. In v1, write “72 bpm” in the tags.'],
+['A key gives the song a home','A key is a family of seven notes with one that feels like home. Minor keys lean sad, major keys lean bright. It’s the same distance from A to A, but different steps between.',[['Minor',{ch:'Am Dm Am E7',key:'A minor',L:{chords:1,bass:1}}],['Major',{ch:'A D A E7',key:'A major',L:{chords:1,bass:1}}]],'Key box in 1.5. In v1, write “A minor” in the tags.'],
+['Chords leave home and return','A progression is a small journey. The last chord should make you want the first one again. E7 pulls hard back to Am, while G drifts back gently.',[['Strong pull',{ch:'Am F Dm E7',key:'A minor',L:{chords:1,bass:1}}],['Gentle drift',{ch:'Am F C G',key:'A minor',L:{chords:1,bass:1}}]],'Use a guide track. See the chords section below.'],
+['Bass tells you which chord it is','The bass usually plays the chord’s name note on beats 1 and 3. Listen without it, then with it: the same chords suddenly have weight.',[['Without bass',{L:{chords:1,beat:1}}],['With bass',{L:{chords:1,beat:1,bass:1}}]],'Name it: “warm round bass”, “fretless bass”.'],
+['A melody is a small idea, repeated','Write three or four notes. Repeat them, then change the ending. Move mostly to neighbouring notes, save big jumps for big feelings, and leave gaps to breathe.',[['Hear one',{sug:1,L:{mel:1,chords:1}}],['Melody alone',{L:{mel:1}}]],'It invents its own melody. A guide track with your melody steers it.'],
+['Tension, then release','Outlined cells rest; the others lean. Put a leaning note on a strong beat and step down to an outlined one. That little ache is what makes a melody sad.',[['All settled',{lean:0,L:{mel:1,chords:1,bass:1}}],['With tension',{lean:1,L:{mel:1,chords:1,bass:1}}]],'Words like “yearning” or “unresolved” nudge it this way.'],
+['Overlap parts that differ','Parts blend when they differ in height or rhythm. Low bass, middle chords and a high whistle stay clear. The whistle here waits for the melody to finish, then replies.',[['Reply in the gaps',{L:{mel:1,ans:1,bass:1,chords:1}}],['Everything',{L:{mel:1,ans:1,bass:1,chords:1,beat:1,arp:1,str:1}}]],'List instruments, and say who answers whom.'],
+['Contrast makes a chorus','A chorus feels big because the verse was small. Take parts away before you add them. Same chords, same speed, different number of players.',[['Verse',{L:{arp:1,mel:1}}],['Chorus',{L:{mel:1,bass:1,chords:1,beat:1,str:1}}]],'Section tags and the “Who plays when” grid below.']];
+$('#les').innerHTML=LS.map((l,i)=>`<div><h3>${l[0]}</h3><p>${l[1]}</p><div class="row">${l[2].map((b,j)=>`<button data-l="${i},${j}">${b[0]}</button>`).join('')}</div><p class="soft sm"><b>In ACE-Step:</b> ${l[3]}</p></div>`).join('');
+let cur=null;
+$('#les').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+  if(cur===b.dataset.l&&node){stop();cur=null;press('#les',()=>0);return}
+  const [i,j]=b.dataset.l.split(','),o=LS[i][2][j][1];cur=b.dataset.l;
+  if(o.ch){S.ch=o.ch;S.key=o.key;$('#ch').value=S.ch}if(o.bpm)S.bpm=o.bpm;S.L={...o.L};
+  if(o.ch||o.sug||(o.L.mel&&!S.mel.some(x=>x!==null))){keep();if(o.sug)S.sd++;suggest()}
+  if(o.lean!==undefined){keep();suggest();if(o.lean){const c=parseCh(S.ch).slice(0,8),sc=scale();c.forEach((x,k)=>{const r=[0,1,2,3,4,5,6].filter(d=>inCh(sc[d],x)&&!inCh(sc[d+1],x));if(r.length){const d=r.at(-1);S.mel[k*8+4]=d+1;S.mel[k*8+5]=null;S.mel[k*8+6]=d;S.mel[k*8+7]=null}})}}
+  stop();render();press('#les',x=>x.dataset.l===cur);play()};
+$('#save').onclick=async()=>{
+  const name=`guide-${parseCh(S.ch).map(x=>x.t).join('-').replace(/#/g,'sharp').slice(0,50)}-${S.bpm}bpm.wav`,data=wav(loop(),S.min*60);
+  try{
+    if(window.claude?.use){const d=await claude.use('downloads');if(!d)throw 0;await d.save({filename:name,data})}
+    else{const a=document.createElement('a');a.href=URL.createObjectURL(data);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+    $('#chNote').textContent='Saved as '+name+'.';
+  }catch{$('#chNote').textContent='The file was not saved. Try again and accept the download, or record the chords on your phone.'}
+};
+const shift=d=>{const c=parseCh(S.ch);if(c.some(x=>x.bad))return;S.ch=c.map(x=>NT[(x.r+d+12)%12]+x.q).join(' ');const [r,q]=NKEY(S.key);S.key=NT[(r+d+12)%12]+' '+q;$('#ch').value=S.ch;render();redo()};
+$('#up').onclick=()=>shift(1);$('#down').onclick=()=>shift(-1);
+$('#ch').oninput=e=>{S.ch=e.target.value.trim();render();redo()};
+$('#progs').innerHTML=PR.map((p,i)=>`<button data-i="${i}">${p[0]}</button>`).join('');
+$('#progs').onclick=e=>{const b=e.target.closest('button');if(b){[,S.ch,S.key]=PR[b.dataset.i];keep();suggest();$('#ch').value=S.ch;render();redo()}};
+
+// ---- controls ----
+$('#styles').innerHTML=ST.map((s,i)=>`<button data-i="${i}">${s.n}</button>`).join('');
+$('#styles').onclick=e=>{const b=e.target.closest('button');if(b){S.st=+b.dataset.i;S.off={};S.ch=ST[S.st].ch;S.key=ST[S.st].key;S.bpm=ST[S.st].bpm;keep();suggest();render();redo()}};
+
+$('#mins').oninput=e=>{S.min=+e.target.value;render()};
+$('#grid').onclick=e=>{const b=e.target.closest('button');if(b){const k=b.dataset.k;S.off[k]=b.getAttribute('aria-pressed')!=='true';render();$$('#grid button').find(x=>x.dataset.k===k)?.focus()}};
+const setAll=f=>{S.off={};if(f)for(const x of ST[S.st].i)for(const s of plan().secs)S.off[x[0]+'|'+s.id]=f(x,s);render()};
+$('#resetGrid').onclick=()=>setAll();$('#full').onclick=()=>setAll(()=>true);
+$('#sparse').onclick=()=>setAll((x,s)=>x===ST[S.st].i[0]||(x[1]===9&&s.inst));
+$$('[data-copy]').forEach(b=>b.onclick=async()=>{const t=$('#'+b.dataset.copy);try{await navigator.clipboard.writeText(t.value);b.textContent='Copied'}catch{t.select();b.textContent='Selected'}setTimeout(()=>b.textContent='Copy',1500)});
+const start=d=>{let o=d;if(!o?.src)try{o=JSON.parse(localStorage.aceCompose)}catch{}if(o?.src&&ST[o.st]&&LAY[o.min])S={...S,...o};if(!Array.isArray(S.mel)||!S.mel)suggest();if(!Array.isArray(S.mel))suggest();$('#ch').value=S.ch;render()};
+window.claude?.hot?.snapshot?.(()=>S);
+start(window.claude?.hot?.data);window.claude?.hot?.ready?.(d=>d?.src&&start(d));
+}
+</script>
+</body>
+</html>
