@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ACE-Step music model</title>
+<meta name="description" content="Unofficial guide to ACE-Step, the open-source music generation foundation model: what it does, how fast it runs, and how to install it.">
+<meta property="og:title" content="ACE-Step music model">
+<meta property="og:description" content="An open-source model that turns tags and lyrics into up to four minutes of music. Unofficial guide.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:"Dela Gothic One";src:url(assets/dela.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Instrument Sans";src:url(assets/instrument.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#1d0a23);--ink:light-dark(#2b0f33,#fbeefc);--soft:light-dark(#66506c,#cdb5d3);
+--hero:light-dark(#ff6242,#4a1230);--wave:light-dark(#2b0f33,#ff7a5c);--lilac:light-dark(#dccbff,#33184a);
+--line:light-dark(#2b0f3333,#fbeefc33);--hot:light-dark(#d92f0f,#ff7a5c);--btn:light-dark(#2b0f33,#fbeefc);--btnink:light-dark(#fff,#2b0f33)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Dela Gothic One","Arial Black",sans-serif;font-weight:400;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,4.6vw,52px)}h2{font-size:clamp(26px,3.4vw,40px);margin-bottom:20px}
+h3{font-size:19px;line-height:1.3;margin:0 0 6px}
+p{margin:0 0 14px;max-width:66ch}a{color:inherit;text-underline-offset:3px}
+img{display:block;max-width:100%;height:auto}
+.band{padding:clamp(40px,6vw,80px) max(5vw,16px)}.in{max-width:1240px;margin:auto}
+.hero{background:var(--hero);padding-top:12px;padding-bottom:28px}.lilac{background:var(--lilac)}
+.note{background:var(--ink);color:var(--bg);font-size:14px;padding:9px max(5vw,16px);text-align:center}
+nav{display:flex;flex-wrap:wrap;gap:0 22px;align-items:center;margin-bottom:clamp(16px,3vw,36px)}
+nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-weight:500}nav a:hover{text-decoration:underline}
+nav b{font:400 20px "Dela Gothic One","Arial Black",sans-serif;margin-right:auto}
+.intro{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px 56px;align-items:end}
+.intro p{font-size:18px}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.btn,button{font:700 16px "Instrument Sans",system-ui,sans-serif;min-height:44px;padding:9px 18px;border-radius:8px;border:2px solid var(--btn);background:none;color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.btn.main,button[aria-pressed=true]{background:var(--btn);color:var(--btnink)}
+:focus-visible{outline:3px solid var(--hot);outline-offset:3px}.hero :focus-visible{outline-color:var(--ink)}
+#wave{display:block;width:100%;height:clamp(170px,34vh,340px);margin:20px 0 8px;color:var(--wave)}
+.ctl{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;font-weight:700}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--btn)}
+.cap{font-size:14px;margin:4px 0 0;max-width:none}
+.can{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 48px}
+.can div{border-top:2px solid var(--ink);padding-top:14px}.can p,.soft{color:var(--soft)}
+.langs{font-size:clamp(20px,2.7vw,32px);font-weight:700;line-height:1.35;max-width:none;margin:48px 0 8px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 56px}
+.bar{display:grid;grid-template-columns:130px minmax(0,1fr) 175px;gap:16px;align-items:center;padding:9px 0}
+.bar i{display:block;height:34px;background:var(--ink);border-radius:0 5px 5px 0;transition:width .4s}
+.bar:first-child i{background:var(--hot)}.bar span:last-child{font-variant-numeric:tabular-nums}.bar b{font-size:20px}
+#bars{margin:22px 0}
+.fig{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px;overflow-x:auto}.fig img{min-width:760px;width:100%}
+label{font-weight:700;display:block;margin-bottom:6px}
+textarea{width:100%;font:16px/1.5 "Instrument Sans",system-ui,sans-serif;color:var(--ink);background:var(--bg);border:2px solid var(--ink);border-radius:8px;padding:12px;resize:vertical;margin-bottom:12px}
+.code{position:relative;margin:10px 0 24px}
+pre{margin:0;min-height:60px;white-space:pre-wrap;overflow-wrap:anywhere;background:light-dark(#2b0f33,#0f0413);color:#fbeefc;border-radius:8px;padding:18px 92px 18px 18px;font:14px/1.6 ui-monospace,Menlo,Consolas,monospace}
+.code button{position:absolute;top:8px;right:8px;color:#fbeefc;border-color:#fbeefc66;background:light-dark(#2b0f33,#0f0413);font-size:14px;padding:6px 12px}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9em;overflow-wrap:anywhere}
+dl{margin:0;display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr)}dt,dd{margin:0;padding:10px 0;border-top:1px solid var(--line)}
+ol,ul{padding-left:1.2em;margin:0 0 14px}li{margin-bottom:8px}
+footer a{display:inline-block;padding:8px 0;margin-right:22px}
+@media(max-width:760px){.intro,.two{grid-template-columns:minmax(0,1fr)}.can{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 24px}
+.bar{grid-template-columns:minmax(0,1fr) auto;gap:4px 12px}.bar i{grid-row:2;height:24px}.bar .t{grid-column:1/-1;grid-row:2}}
+@media(max-width:560px){.can{grid-template-columns:minmax(0,1fr)}dl{grid-template-columns:minmax(0,1fr)}dd{border:0;padding-top:0}nav b{width:100%}nav{gap:0 16px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="note">Unofficial community guide, not run by the ACE-Step team. The official site is <a href="https://ace-step.github.io/">ace-step.github.io</a>.</div>
+<header class="band hero"><div class="in">
+<nav aria-label="Main"><b>ACE-Step</b><a href="#features">Features</a><a href="#speed">Speed</a><a href="#prompt">Prompts</a><a href="#install">Install</a><a href="#train">Train</a><a href="https://github.com/ACE-Music/ACE-Step">GitHub</a></nav>
+<div class="intro"><h1>Four minutes of music in 20 seconds</h1>
+<div><p>ACE-Step is an open-source foundation model that turns style tags and lyrics into full songs. That speed is the authors’ figure for an A100 GPU, 15× faster than LLM-based baselines.</p>
+<div class="row"><a class="btn main" href="#install">Install it</a><a class="btn" href="https://huggingface.co/spaces/ACE-Step/ACE-Step">Try the online demo</a></div></div></div>
+<canvas id="wave" role="img" aria-label="Illustration: random noise resolving into a structured song waveform as the step count rises"></canvas>
+<div class="ctl"><label for="step" style="margin:0">Noise</label><input id="step" type="range" min="0" max="27" value="20" aria-label="Denoising step"><output id="stepOut" for="step">Step 20 of 27</output></div>
+<p class="cap">Drag to see how diffusion works: the model starts from noise and refines it step by step. This is an illustration, not model output.</p>
+</div></header>
+<main>
+<section class="band" id="features"><div class="in"><h2>Generate a song, then keep editing it</h2>
+<div class="can">
+<div><h3>Text to music</h3><p>Describe a style with short tags, a sentence or a scene. Add lyrics, or leave it instrumental.</p></div>
+<div><h3>Retake</h3><p>Make variations of a result by mixing in new noise. You set how far it drifts from the original.</p></div>
+<div><h3>Repaint</h3><p>Regenerate one section between a start and end time and keep everything else.</p></div>
+<div><h3>Edit lyrics</h3><p>Change words while keeping melody, vocals and accompaniment. Work in small segments: large edits can distort.</p></div>
+<div><h3>Extend</h3><p>Add music before the beginning or after the end of an existing piece.</p></div>
+<div><h3>Audio to audio</h3><p>Start from a reference track instead of pure noise. Also available through ComfyUI.</p></div>
+<div><h3>Lyric2Vocal</h3><p>A LoRA trained on pure vocals, for vocal demos, guide tracks and testing how lyrics sing.</p></div>
+<div><h3>Text2Samples</h3><p>A LoRA trained on instrumentals and samples, for loops, sound effects and production elements.</p></div>
+<div><h3>RapMachine</h3><p>A LoRA tuned for Chinese rap. <a href="https://huggingface.co/ACE-Step/ACE-Step-v1-chinese-rap-LoRA">Get the weights</a> or <a href="https://ace-step.github.io/#RapMachine">hear examples</a>.</p></div>
+</div>
+<p class="langs">English, Chinese, Russian, Spanish, Japanese, German, French, Portuguese, Italian and Korean</p>
+<p class="soft">These are the ten strongest of 19 supported languages. Less common ones may underperform because the training data is unbalanced.</p>
+</div></section>
+
+<section class="band lilac" id="speed"><div class="in"><h2>An RTX 4090 renders a minute of audio in under 2 seconds</h2>
+<div class="row" role="group" aria-label="Inference steps"><button id="s27" aria-pressed="true">27 steps</button><button id="s60" aria-pressed="false">60 steps</button></div>
+<div id="bars" aria-live="polite"></div>
+<p>Bars show speed relative to real time, so longer is faster. Figures are the project’s own, on a single GPU with batch size 1.</p>
+<p><strong>Short on memory?</strong> CPU offload and overlapped decoding cut peak VRAM to 8 GB. The low-memory command is under <a href="#install">Install</a>.</p>
+</div></section>
+
+<section class="band" id="how"><div class="in"><h2>Diffusion for speed, aligned features for coherence</h2>
+<div class="two"><p>LLM-based music models follow lyrics well but are slow. Earlier diffusion models are fast but lose the thread over a whole song. ACE-Step pairs diffusion with Sana’s Deep Compression AutoEncoder and a lightweight linear transformer.</p>
+<p>During training, MERT and m-HuBERT align the model’s internal features with musical and vocal meaning. That helps it converge quickly and keep lyrics matched to the melody.</p></div>
+<div class="fig" tabindex="0" role="region" aria-label="Architecture diagram"><img src="assets/framework.webp" width="1800" height="748" loading="lazy" alt="Tags, lyrics and vocals pass through mT5, lyric and singer encoders into a linear diffusion transformer. Audio is compressed by an 8x autoencoder, and MERT and m-HuBERT provide a REPA alignment loss."></div>
+<p class="cap soft">Architecture diagram by the ACE-Step authors. Snowflakes mark frozen parts; flames mark trained parts.</p>
+</div></section>
+
+<section class="band lilac" id="prompt"><div class="in"><h2>Start from a preset, then make it yours</h2>
+<p>These are the genre presets that ship with ACE-Step. Edit the text here, then paste it into the app’s Tags and Lyrics fields.</p>
+<div class="row" id="presets" role="group" aria-label="Genre presets" style="margin:20px 0"></div>
+<div class="two"><div><label for="tags">Tags</label><textarea id="tags" rows="5"></textarea><button data-copy="tags">Copy tags</button>
+<p class="soft" style="margin-top:18px">Good tags name the genre, vocal type, instruments, mood, tempo and key. Separate them with commas.</p></div>
+<div><label for="lyrics">Lyrics</label><textarea id="lyrics" rows="10">[verse]
+Neon lights they flicker bright
+City hums in dead of night
+Rhythms pulse through concrete veins
+Lost in echoes of refrains
+
+[chorus]
+Turn it up and let it flow
+Feel the fire let it grow
+In this rhythm we belong
+Hear the night sing out our song</textarea><button data-copy="lyrics">Copy lyrics</button>
+<p class="soft" style="margin-top:18px">Mark sections with [verse], [chorus] and [bridge]. Use [instrumental] for no vocals.</p></div></div>
+</div></section>
+
+<section class="band" id="install"><div class="in"><h2>Install and launch</h2>
+<div class="two"><div>
+<h3>1. Get the code</h3><p>You need Git, Conda and Python 3.10 or later.</p>
+<div class="code"><pre>git clone https://github.com/ACE-Music/ACE-Step.git
+cd ACE-Step
+conda create -n ace_step python=3.10 -y
+conda activate ace_step</pre></div>
+<h3>2. On Windows with an NVIDIA GPU, add PyTorch first</h3><p>Change <code>cu126</code> to match your CUDA version. Skip this on macOS and Linux.</p>
+<div class="code"><pre>pip3 install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu126</pre></div>
+<h3>3. Install ACE-Step</h3><div class="code"><pre>pip install -e .</pre></div>
+</div><div>
+<h3>4. Launch the app</h3><p>Then open <code>http://127.0.0.1:7865</code>. Model weights download automatically to <code>~/.cache/ace-step/checkpoints</code>.</p>
+<div class="code"><pre>acestep --port 7865</pre></div>
+<h3>On a Mac</h3><p>Turn off bfloat16 to avoid errors.</p><div class="code"><pre>acestep --port 7865 --bf16 false</pre></div>
+<h3>With 8 GB of VRAM</h3><p>On Windows, run <code>pip install triton-windows</code> first.</p>
+<div class="code"><pre>acestep --torch_compile true --cpu_offload true --overlapped_decode true</pre></div>
+</div></div>
+<div class="two" style="margin-top:24px;align-items:start"><div><h3>All launch options</h3><dl>
+<dt><code>--checkpoint_path</code></dt><dd>Model folder. Downloads there if it is empty.</dd>
+<dt><code>--server_name</code></dt><dd>Address to bind, default 127.0.0.1. Use 0.0.0.0 to reach it from other devices.</dd>
+<dt><code>--port</code></dt><dd>Server port, default 7865.</dd>
+<dt><code>--device_id</code></dt><dd>Which GPU to use, default 0.</dd>
+<dt><code>--share</code></dt><dd>Create a Gradio sharing link. Off by default.</dd>
+<dt><code>--bf16</code></dt><dd>bfloat16 precision for faster inference. On by default.</dd>
+<dt><code>--torch_compile</code></dt><dd>Compile the model for speed. Off by default.</dd>
+<dt><code>--cpu_offload</code></dt><dd>Move weights to CPU to save GPU memory. Off by default.</dd>
+<dt><code>--overlapped_decode</code></dt><dd>Decode in overlapping windows for speed. Off by default.</dd></dl></div>
+<figure style="margin:0"><img src="assets/interface.webp" width="1600" height="838" loading="lazy" style="border-radius:8px" alt="ACE-Step app with duration, tags and lyrics inputs on the left, and generated audio with retake, repainting, edit and extend tabs on the right"><figcaption class="cap soft">The ACE-Step app, running on Hugging Face Spaces</figcaption></figure></div>
+</div></section>
+
+<section class="band lilac" id="train"><div class="in"><h2>Train a LoRA on your own sound</h2>
+<div class="two"><ol>
+<li>For each song, put three files in <code>data/</code>: <code>name.mp3</code>, <code>name_prompt.txt</code> with comma-separated tags, and <code>name_lyrics.txt</code>.</li>
+<li>Convert the folder to a Hugging Face dataset. Use a higher repeat count for small datasets.</li>
+<li>Set the LoRA parameters in <code>config/zh_rap_lora_config.json</code>. Lower <code>r</code> and <code>lora_alpha</code> if you run out of VRAM.</li>
+<li>Start the trainer.</li></ol>
+<div><div class="code" style="margin-top:0"><pre>python convert2hf_dataset.py --data_dir "./data" --repeat_count 2000 --output_name "zh_lora_dataset"
+python trainer.py --dataset_path "./zh_lora_dataset" --lora_config_path "config/zh_rap_lora_config.json"</pre></div>
+<p>Every trainer option is in the <a href="https://github.com/ACE-Music/ACE-Step/blob/main/TRAIN_INSTRUCTION.md">training instructions</a>.</p></div></div>
+</div></section>
+
+<section class="band"><div class="in two"><div><h2>Newer models</h2>
+<p><a href="https://ace-step.github.io/ace-step-v1.5.github.io/"><strong>ACE-Step v1.5</strong></a> was released on 28 January 2026 as the successor to the model described here.</p>
+<p><a href="https://github.com/ACE-Music/ACE-Music-V1-Flash"><strong>ACE Music v1 Flash</strong></a> makes full songs on macOS, Windows or Linux, and you can listen while it generates.</p></div>
+<div><h2>Use it responsibly</h2><p>Check that generated work is original, say when AI was involved, and get permission before adapting protected styles or material.</p>
+<p>The project warns about fake ACE-Step websites. Never pay for ACE-Step on a site claiming to be official.</p></div></div>
+<div class="in" style="margin-top:32px"><h2>Cite the project</h2><div class="code"><pre>@misc{gong2025acestep,
+  title={ACE-Step: A Step Towards Music Generation Foundation Model},
+  author={Junmin Gong, Wenxiao Zhao, Sen Wang, Shengyuan Xu, Jing Guo},
+  howpublished={\url{https://github.com/ace-step/ACE-Step}},
+  year={2025},
+  note={GitHub repository}
+}</pre></div></div></section>
+</main>
+<footer class="band hero" style="padding-top:36px"><div class="in"><div>
+<a href="https://github.com/ACE-Music/ACE-Step">Source code</a><a href="https://arxiv.org/abs/2506.00045">Technical report</a><a href="https://huggingface.co/ACE-Step/ACE-Step-v1-3.5B">Hugging Face</a><a href="https://modelscope.cn/models/ACE-Step/ACE-Step-v1-3.5B">ModelScope</a><a href="https://discord.gg/PeWDxrkdj7">Discord</a></div>
+<p style="margin-top:16px">ACE-Step is co-led by ACE Studio and StepFun and licensed under Apache 2.0. Text and images here are adapted from its repository; images were resized and converted (<a href="assets/LICENSE-ACE-Step.txt" style="padding:0;margin:0;display:inline">license</a>).</p></div></footer>
+<script>
+{
+const $=s=>document.querySelector(s), cv=$('#wave'), step=$('#step');
+const rnd=n=>{const x=Math.sin(n*127.1+3.7)*43758.5453;return x-Math.floor(x)};
+function song(t,i){ // section loudness x beat envelope
+  const s=t<.1?.22:t<.32?.5:t<.5?.95:t<.68?.55:t<.92?1:.3*(1-(t-.92)/.08)+.05;
+  return s*(.35+.65*Math.pow(1-(i%8)/8,1.3))*(.8+.2*rnd(i+500));
+}
+function draw(){
+  const w=cv.clientWidth,h=cv.clientHeight,d=devicePixelRatio||1,g=cv.getContext('2d');
+  cv.width=w*d;cv.height=h*d;g.scale(d,d);g.fillStyle=getComputedStyle(cv).color;
+  const n=Math.floor(w/9),k=step.value/27,m=k*k*(3-2*k);
+  for(let i=0;i<n;i++){
+    const a=(song(i/n,i)*m+(.15+.7*rnd(i))*(1-m))*h*.48, y=(rnd(i+90)-.5)*h*.5*(1-m);
+    const top=Math.max(0,h/2+y-a),bot=Math.min(h,h/2+y+a);
+    g.beginPath();g.roundRect(i*9+1.5,top,6,Math.max(4,bot-top),3);g.fill();
+  }
+  $('#stepOut').textContent=`Step ${step.value} of 27`;
+}
+step.addEventListener('input',draw);
+const ro=new ResizeObserver(draw);ro.observe(cv);
+matchMedia('(prefers-color-scheme:dark)').addEventListener('change',draw);
+
+const hw=[['RTX 4090',34.48,1.74,15.63,3.84],['A100',27.27,2.20,12.27,4.89],['RTX 3090',12.76,4.70,6.48,9.26],['MacBook M2 Max',2.27,26.43,1.03,58.25]];
+function bars(o){
+  $('#bars').innerHTML=hw.map(r=>`<div class="bar"><span>${r[0]}</span><span class="t"><i style="width:${r[1+o]/34.48*100}%"></i></span><span><b>${r[1+o]}×</b> · ${r[2+o].toFixed(2)} s/min</span></div>`).join('');
+  $('#s27').setAttribute('aria-pressed',!o);$('#s60').setAttribute('aria-pressed',!!o);
+}
+$('#s27').onclick=()=>bars(0);$('#s60').onclick=()=>bars(2);bars(0);
+
+const pre={
+'Modern Pop':'pop, synth, drums, guitar, 120 bpm, upbeat, catchy, vibrant, female vocals, polished vocals',
+'Rock':'rock, electric guitar, drums, bass, 130 bpm, energetic, rebellious, gritty, male vocals, raw vocals',
+'Hip Hop':'hip hop, 808 bass, hi-hats, synth, 90 bpm, bold, urban, intense, male vocals, rhythmic vocals',
+'Country':'country, acoustic guitar, steel guitar, fiddle, 100 bpm, heartfelt, rustic, warm, male vocals, twangy vocals',
+'EDM':'edm, synth, bass, kick drum, 128 bpm, euphoric, pulsating, energetic, instrumental',
+'Reggae':'reggae, guitar, bass, drums, 80 bpm, chill, soulful, positive, male vocals, smooth vocals',
+'Classical':'classical, orchestral, strings, piano, 60 bpm, elegant, emotive, timeless, instrumental',
+'Jazz':'jazz, saxophone, piano, double bass, 110 bpm, smooth, improvisational, soulful, male vocals, crooning vocals',
+'Metal':'metal, electric guitar, double kick drum, bass, 160 bpm, aggressive, intense, heavy, male vocals, screamed vocals',
+'R&B':'r&b, synth, bass, drums, 85 bpm, sultry, groovy, romantic, female vocals, silky vocals'};
+for(const name in pre){
+  const b=document.createElement('button');b.textContent=name;
+  b.onclick=()=>{$('#tags').value=pre[name];for(const x of $('#presets').children)x.setAttribute('aria-pressed',x===b)};
+  $('#presets').append(b);
+}
+$('#presets').firstChild.click();
+
+async function copy(b,text,el){
+  const old=b.dataset.t||(b.dataset.t=b.textContent);
+  try{await navigator.clipboard.writeText(text);b.textContent='Copied'}
+  catch{if(el.select)el.select();else getSelection().selectAllChildren(el);b.textContent='Selected'}
+  setTimeout(()=>b.textContent=old,1600);
+}
+for(const b of document.querySelectorAll('[data-copy]')){const el=$('#'+b.dataset.copy);b.onclick=()=>copy(b,el.value,el)}
+for(const c of document.querySelectorAll('.code')){
+  const p=c.firstElementChild,b=document.createElement('button');b.textContent='Copy';b.setAttribute('aria-live','polite');
+  p.tabIndex=0;b.onclick=()=>copy(b,p.textContent,p);c.append(b);
+}
+}
+</script>
+</body>
+</html>
